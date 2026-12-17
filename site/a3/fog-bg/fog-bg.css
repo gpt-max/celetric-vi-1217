@@ -1,0 +1,50 @@
+/* Celetric · Nebula | Keep the host's content above an empty .fog-bg. */
+:where(.fog-host){position:relative;isolation:isolate}
+.fog-bg{
+  --fog-floor:#090a22;
+  --fog-petal:224 123 221;
+  --fog-violet:133 89 221;
+  --fog-blue:90 119 243;
+  --fog-air:.46;
+  --fog-grain:.065;
+  position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
+  border-radius:inherit;display:block;isolation:isolate;
+  background:var(--fog-floor);
+}
+.fog-bg[data-fog="light"]{
+  --fog-floor:#f6f6ff;--fog-air:.26;--fog-grain:.05;
+  --fog-petal:238 139 221;--fog-violet:195 159 248;--fog-blue:124 151 248;
+}
+.fog-bg[data-fog="accent"]{
+  --fog-floor:#161339;--fog-air:.56;--fog-grain:.07;
+  --fog-petal:237 140 218;--fog-violet:151 81 198;--fog-blue:100 131 251;
+}
+.fog-bg::before,.fog-bg::after{content:"";position:absolute;pointer-events:none}
+.fog-bg::before{
+  inset:-14%;opacity:var(--fog-air);
+  background:
+    radial-gradient(ellipse 28% 41% at 76% 39%,rgb(var(--fog-petal) / .96),rgb(var(--fog-petal) / .49) 29%,transparent 78%),
+    radial-gradient(ellipse 38% 38% at 62% 65%,rgb(var(--fog-violet) / .88),transparent 74%),
+    radial-gradient(ellipse 34% 51% at 86% 70%,rgb(var(--fog-blue) / .94),transparent 75%),
+    radial-gradient(ellipse 36% 45% at 17% 92%,rgb(var(--fog-blue) / .84),transparent 77%),
+    radial-gradient(ellipse 52% 51% at 71% 44%,rgb(var(--fog-violet) / .58),transparent 74%);
+  animation:celetric-fog-drift 32s ease-in-out infinite alternate;
+}
+.fog-bg::after{
+  inset:0;opacity:var(--fog-grain);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='156' height='156'%3E%3Cfilter id='g' color-interpolation-filters='sRGB'%3E%3CfeTurbulence baseFrequency='.84' numOctaves='3' seed='19' stitchTiles='stitch' type='fractalNoise'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2' intercept='-.5'/%3E%3CfeFuncG type='linear' slope='2' intercept='-.5'/%3E%3CfeFuncB type='linear' slope='2' intercept='-.5'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cpath filter='url(%23g)' d='M0 0h156v156H0z'/%3E%3C/svg%3E") repeat;
+}
+@keyframes celetric-fog-drift{
+  0%{transform:translate3d(-3%,2%,0) scale(1.02)}
+  55%{transform:translate3d(3%,-4%,0) scale(1.08)}
+  100%{transform:translate3d(-1%,-7%,0) scale(1.03)}
+}
+.fog-bg[data-fog-paused]::before,.fog-bg[data-fog-off]::before{animation-play-state:paused}
+.fog-bg[data-fog-static]::before{animation:none}
+@media(max-width:640px){
+  .fog-bg::before{inset:-10%;animation-duration:40s}
+}
+@media(prefers-reduced-motion:reduce),print{
+  .fog-bg::before{animation:none}
+}
+@media(forced-colors:active){.fog-bg{display:none}}

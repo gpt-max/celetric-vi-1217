@@ -1,0 +1,8 @@
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+The six community cover renders were resized, filtered and mapped onto the local scenes as environment lighting. Sources and original cover SHA-256 follow.
+scene0.png · @sanny.verkissen · https://community.spline.design/file/d6f3360e-37f4-452f-a008-44fefc8fc74c · f8228fa3b1e774abcb22fb9c1af629c34f01eba73c3cd14bcf151eb60daedf35
+scene1.png · @tony.gapichh · https://community.spline.design/file/82165fc2-53fa-49aa-8f4c-ed90880f1a66 · a19cb6f2b9239d95dedb2f8cf074d3542a070080e64bda29b50add267946e5fc
+scene2.png · @kamilkoziel · https://community.spline.design/file/d718beda-7784-44bc-adbe-eebe9b5c6c0d · e044fb885cfab68c8acc071c78df684d8dc590c960b104af7ebe396dcbfb8c02
+scene3.png · @aximoris · https://community.spline.design/file/e6ce5859-c08a-40b5-b0fe-ac4695b4988a · 4edf7a4474a6c2bd411975a4e1572168a43e95705a9945dbb5a37b2de8968ddb
+scene4.png · @studiowest · https://community.spline.design/file/290017a3-db54-40bb-9df1-d593ed5c55f2 · 18264682aba7cf56301706c9dd253b0a71f13e5cf25b1bebfb99904a174b7761
+scene5.png · @gleb124 · https://community.spline.design/file/2842e09a-61fa-42ff-a6e9-9a369e0625a7 · 9f4e325cfccded1c534b2a15bfda054675be58f0d791aa6a8bef2c15d8f5cb77

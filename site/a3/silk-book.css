@@ -1,0 +1,42 @@
+@font-face{font-family:"Noto Sans SC";font-weight:100 900;font-display:swap;src:url(./noto.silk.woff2);unicode-range:U+516D,U+591C,U+5C18,U+5F27,U+63A0,U+6CE8,U+7EF8,U+8C22}
+.cover .galaxy.silk-cover{background:linear-gradient(90deg,#08071465,transparent 70%),url(./silk-bg/A.jpg) center 24%/cover no-repeat}
+.silk-display{display:grid;grid-template-columns:1.8fr 1fr;gap:clamp(24px,3vw,52px);align-items:center}
+.silk-canvas{border-radius:22px;aspect-ratio:16/9;container-type:inline-size;color:white;overflow:hidden}
+.silk-canvas .cs-bg{width:1920px;height:1080px;transform-origin:left top}
+.silk-controls,.silk-links,.silk-downloads{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap}
+.silk-controls{margin-top:12px;gap:8px}
+.silk-controls :is(a,button),.silk-links a,.silk-downloads a{display:inline-flex;justify-content:center;align-items:center;gap:7px;min-height:44px;font-size:14px;font-weight:550;border-radius:12px;text-decoration:none}
+.silk-controls :is(a,button){padding:7px 15px;background:#f1f0f8;color:#201e3e}
+.silk-controls a{margin-left:auto}
+.silk-controls button[aria-pressed=true]{background:#251e4e;color:white}
+.silk-controls button:disabled{cursor:default}
+.silk-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.silk-choices button{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;background:white;padding:4px 4px 6px;border:1px solid var(--vi-edge);border-radius:12px;color:#15132f}
+.silk-choices button[aria-pressed=true]{border-color:transparent;box-shadow:0 0 0 2px #5642c4;background:#f3f1ff;color:#392b8a}
+.silk-choices img{display:block;border-radius:8px;width:100%;height:auto}
+.silk-choices span{font-size:clamp(12px,.96vw,15px);line-height:1.4;font-weight:550}
+.silk-choices b{font-weight:650;color:#5d50a3;padding-right:.38em}
+.silk-info{margin:20px 0 4px}
+.silk-info h2{font-size:clamp(19px,1.5vw,24px);letter-spacing:-.02em}
+.silk-info p{margin-top:6px;line-height:1.7;color:#48435d;text-wrap:pretty}
+.silk-links a{color:#49329d;text-decoration:underline;text-underline-offset:4px}
+.silk-downloads{margin-top:14px;gap:10px}
+.silk-downloads .vi-solid{gap:14px}
+.silk-aux{margin:34px 0 0;border-top:1px solid var(--vi-edge);padding-top:14px}
+.silk-aux summary{cursor:pointer;font-weight:600;font-size:18px;padding:12px 0}
+.silk-aux[open] summary{margin-bottom:18px}
+.silk-aux summary:focus-visible{outline:3px solid #5441dc}
+.silk-sample{position:absolute;left:8%;top:53%;translate:0 -50%;width:52%;text-shadow:0 1px 16px #0807146b;text-wrap:balance}
+.silk-sample span{display:block;font-size:clamp(10px,1.65cqw,20px);font-weight:550;letter-spacing:.12em}
+.silk-sample strong{display:block;line-height:1.12;letter-spacing:-.04em;font-size:6.5cqw;font-weight:600;margin-top:1.8cqw}
+.silk-mark{position:absolute;left:50%;top:50%;translate:-50% -50%;width:31%;height:auto}
+[data-scene=B] .silk-sample{left:auto;right:7%;top:29%;text-align:right;width:50%}
+[data-scene=D] .silk-sample{left:12%;width:76%;text-align:center;top:46%}
+[data-scene=E] .silk-sample{top:auto;bottom:13%;translate:none}
+[data-scene=E] strong{font-size:8.5cqw}
+[data-scene=F] strong{font-size:5.2cqw}
+[data-scene=F] strong+span{font-size:max(11px,2.15cqw);letter-spacing:0;line-height:1.65;font-weight:400;margin-top:2.4cqw}
+@media(max-width:1100px){.silk-display{grid-template-columns:1.5fr 1fr}.silk-choices{gap:6px}.silk-controls :is(a,button){padding:7px 11px}.silk-info{margin-top:14px}.silk-info p{font-size:14px}}
+@media(max-width:900px){.silk-display{grid-template-columns:1fr;gap:16px}.silk-choices{grid-template-columns:repeat(6,minmax(0,1fr))}.silk-choices span{font-size:13px}.silk-info{margin-top:18px}.silk-canvas{border-radius:16px}}
+@media(max-width:680px){.silk-choices{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.silk-controls{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;margin-top:8px}.silk-controls :is(a,button){font-size:13px;padding:6px 8px;margin:0;line-height:1.28;text-align:center}.silk-display{gap:18px}.silk-links{gap:10px}.silk-downloads a{flex:1 1 164px}.silk-book .vi-rules{margin:18px 0}.silk-aux summary{font-size:16px}.silk-choices img{height:48px;object-fit:cover;min-width:100%}.silk-aux{margin-top:18px}}
+@media(max-width:390px){.silk-choices span{font-size:12px}.silk-controls :is(a,button),.silk-links a{font-size:12px;gap:4px}.silk-choices button{padding:3px 3px 5px}.silk-choices img{height:40px}.silk-choices{gap:6px}.silk-controls :is(a,button){padding:6px}}

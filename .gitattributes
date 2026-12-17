@@ -1,0 +1,3 @@
+site/** -text
+SHA256SUMS text eol=lf
+README.md text eol=lf

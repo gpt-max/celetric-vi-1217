@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Celetric · Silk</title>
+<link rel="stylesheet" href="./silk.css">
+<style>body{margin:0;height:100vh}nav{position:absolute;display:flex;gap:4px;top:12px;left:12px}button{font:600 15px/1.2 system-ui;min-height:44px;min-width:40px;border-radius:9px;border:1px solid #ffffff60;background:#0e0a22bb;color:white;cursor:pointer}button[aria-pressed=true]{color:#180d31;background:white}</style>
+<body class="cs-host">
+<div class="cs-bg" data-silk="A" aria-hidden="true"></div>
+<nav aria-label="背景"></nav>
+<script src="./silk.js"></script>
+<script>
+const params=new URLSearchParams(location.search),nav=document.querySelector('nav'),bg=document.querySelector('.cs-bg');
+const variants=Array.from('ABCDEF');
+const selected=params.get('v');
+let motion=params.has('still')?'pause':'auto', controller;
+function mount(key){
+  controller?.destroy();
+  bg.dataset.silk=key;
+  controller=CeletricSilk.mount(bg,motion);
+  nav.querySelectorAll('[data-key]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.key===key));
+}
+for(const key of variants){
+  const b=document.createElement('button');
+  b.textContent=key;b.dataset.key=key;b.onclick=()=>mount(key);nav.append(b);
+}
+const pause=document.createElement('button');
+nav.append(pause);
+function update(){pause.textContent=bg.dataset.state==='playing'?'暂停':'播放'}
+pause.onclick=()=>{motion=bg.dataset.state==='playing'?'pause':'play';controller.motion(motion)};
+bg.addEventListener('silkstate',update);
+mount(variants.includes(selected)?selected:'A');
+if(params.has('clean'))nav.remove();
+</script>
+</body>
+</html>
