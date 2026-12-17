@@ -1,0 +1,99 @@
+/* Celetric Silk · A uses the original hero layers, namespaced to coexist with the site. */
+.cs-host{position:relative;isolation:isolate;background:#080714}
+.cs-bg{position:absolute;inset:0;z-index:-1;isolation:isolate;overflow:hidden;pointer-events:none;background:#080714;container-type:size}
+.cs-bg,.cs-bg *{box-sizing:border-box;margin:0;padding:0}
+.cs-bg video{display:block;max-width:none}
+.cs-bg .cs-star{font:16px/1.6 Sora,"Noto Sans SC",sans-serif}
+.cs-bg .cs-star svg{display:inline;vertical-align:baseline;max-width:none}
+.cs-bg .cs-icon{stroke:none;fill:currentColor}
+.cs-bg{--cs-floor:#080714;--cs-orbit:url(./public-orbit.svg);
+--cs-aurora:radial-gradient(ellipse 54% 480px at 80% 13%,#6455f792,transparent),
+radial-gradient(ellipse 60% 460px at 6% 0,#d26dd95c,transparent);}
+.cs-bg::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(7,8,28,.94),rgba(7,8,28,.7) 45%,rgba(7,8,28,.2))}
+.cs-bg::after{content:"";position:absolute;z-index:1;left:0;right:0;bottom:0;height:220px;background:linear-gradient(180deg,rgba(7,8,28,0),var(--cs-floor))}
+.cs-media{position:absolute;inset:0;z-index:0;overflow:hidden}
+.cs-media video{width:100%;height:100%;object-fit:cover;transform:scale(1.06) translate3d(var(--cs-hx,0px),var(--cs-hy,0px),0);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.cs-rings,.cs-stars{position:absolute;inset:0;z-index:2;pointer-events:none}
+@property --cs-angle{syntax:'<angle>';inherits:false;initial-value:0deg}
+.cs-ring{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.14);left:50%;top:50%;transform:translate3d(calc(-50% + var(--cs-px,0px)),calc(-50% + var(--cs-py,0px)),0) rotate(var(--cs-angle))}
+.cs-ring.cs-r1{width:1500px;height:760px;--cs-angle:-14deg;animation:csOrbitA 60s linear infinite}
+.cs-ring.cs-r2{width:1100px;height:520px;--cs-angle:-10deg;border-color:rgba(236,163,233,.16);animation:csOrbitB 45s linear infinite}
+.cs-ring.cs-r3{width:760px;height:340px;--cs-angle:-18deg;border-color:rgba(118,136,245,.2);animation:csOrbitA 36s linear infinite}
+@keyframes csOrbitA{from{--cs-angle:-14deg}to{--cs-angle:346deg}}
+@keyframes csOrbitB{from{--cs-angle:-10deg}to{--cs-angle:-370deg}}
+.cs-star{position:absolute;color:#fff;transform:translate3d(var(--cs-px,0px),var(--cs-py,0px),0);animation:csTwinkle 3.6s ease-in-out infinite;filter:drop-shadow(0 0 8px rgba(255,255,255,.7))}
+.cs-star .cs-icon{width:100%;height:100%}
+@keyframes csTwinkle{0%,100%{opacity:.25;scale:.7}50%{opacity:1;scale:1}}
+.cs-media video{opacity:.62}
+.cs-media::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#07081C 0%,rgba(7,8,28,.92) 30%,rgba(7,8,28,.35) 62%,rgba(7,8,28,.15) 100%),radial-gradient(60% 70% at 72% 50%,transparent,rgba(7,8,28,.55))}
+.cs-bg::before {
+pointer-events:none;background:linear-gradient(#0c0a2422,#09081888),var(--cs-orbit) center 65%/cover no-repeat,var(--cs-aurora),
+linear-gradient(180deg,#100b2330,transparent 62%,var(--cs-floor));
+}
+.cs-media::after {background:linear-gradient(110deg,#09081aeb 5%,#12112a99 54%,#0e0c2066)}
+.cs-bg .cs-stars {opacity:.26}
+.cs-bg .cs-rings {opacity:.5}
+@media (max-width:900px){
+:where(.cs-bg:not([data-wide])) .cs-ring.cs-r1{width:900px;height:460px}:where(.cs-bg:not([data-wide])) .cs-ring.cs-r2{width:700px;height:330px}:where(.cs-bg:not([data-wide])) .cs-ring.cs-r3{width:480px;height:220px}
+.cs-bg:not([data-wide])::before {background:linear-gradient(#0c0a2400,#090818a6 22%,#09081833),var(--cs-orbit) center -108px/680px auto no-repeat,var(--cs-aurora)}
+}
+
+/* B · A rose beam rising from the lower left. */
+.cs-bg[data-silk=B] .cs-media{transform:rotate(180deg)}
+.cs-bg[data-silk=B] .cs-media:after{background:linear-gradient(117deg,#080714 26%,transparent 85%)}
+.cs-bg[data-silk=B]:before{background:radial-gradient(ellipse 68% 90% at 5% 97%,#e36aba99,#994bd24a 58%,transparent),linear-gradient(62deg,#542f9c80,transparent 64%),var(--cs-orbit) 24% 0/165% auto no-repeat}
+.cs-bg[data-silk=B]:after{inset:-60%;height:auto;background:linear-gradient(51deg,transparent 34%,#ed9ae719 39%,#ffe5fb62 43%,#9984ff34 47%,transparent 54%);mix-blend-mode:screen;animation:csSweep 11s ease-in-out infinite alternate}
+.cs-bg[data-silk=B] .cs-rings{opacity:.25;translate:-30% 25%}
+.cs-bg[data-silk=B] .cs-stars{opacity:.54}
+@keyframes csSweep{from{transform:translate(-18%,12%)}to{transform:translate(17%,-12%)}}
+
+/* C · Low ellipses around the central product. A point of light traces each rim. */
+.cs-bg[data-silk=C] .cs-media{opacity:.6;transform:translateX(-10%) scale(1.22)}
+.cs-bg[data-silk=C]:before{background:radial-gradient(ellipse 52% 55% at 50% 50%,#a999ff5c,#6044cd4d 48%,#09091b8a 80%),linear-gradient(110deg,#cc5acc30,#3c51ef4d)}
+.cs-bg[data-silk=C]:after{height:25%}
+.cs-bg[data-silk=C] .cs-rings{opacity:1;animation:csPrecess 22s ease-in-out infinite alternate}
+.cs-bg[data-silk=C] .cs-ring{width:76%;height:49%;--cs-angle:-13deg;animation:none;border-color:#b8bbff80;box-shadow:inset 0 0 14px #9870ff1f,0 0 9px #a379ff29}
+.cs-bg[data-silk=C] .cs-r2{width:84%;height:56%;--cs-angle:-17deg;border-color:#d791df54}
+.cs-bg[data-silk=C] .cs-r3{width:65%;height:45%;--cs-angle:-6deg;border-color:#cbb4fe78}
+.cs-bg[data-silk=C] .cs-ring:after{content:"";position:absolute;inset:0 auto auto 0;width:5px;height:5px;border-radius:50%;background:white;box-shadow:0 0 5px 1px white,0 0 17px 5px #f7a8fd;offset-path:ellipse(50% 50% at 50% 50%);animation:csTrace 19s linear -13s infinite}
+.cs-bg[data-silk=C] .cs-r2:after{animation-duration:26s;animation-delay:-11s;animation-direction:reverse}
+.cs-bg[data-silk=C] .cs-r3:after{animation-duration:16s;animation-delay:-1s;box-shadow:0 0 5px white,0 0 17px 6px #7ccaff}
+.cs-bg[data-silk=C] .cs-stars{opacity:.52}
+@keyframes csTrace{to{offset-distance:100%}}
+@keyframes csPrecess{to{rotate:11deg}}
+
+/* D · A low blue horizon, distant dust and seven nearer stars. */
+.cs-bg[data-silk=D] .cs-media{transform:rotate(82deg) scale(2.25);opacity:.86}
+.cs-bg[data-silk=D] .cs-media:after{background:linear-gradient(90deg,#080714 49%,transparent 78%)}
+.cs-bg[data-silk=D]:before{background:radial-gradient(ellipse 74% 42% at 42% 105%,#666dffba,#644bd154 58%,transparent),linear-gradient(#050515 12%,#100f299c 71%,#11134336)}
+.cs-bg[data-silk=D]:after{background:var(--cs-orbit) center 12%/112% auto no-repeat;height:32%;opacity:.52;transform:scaleX(-1)}
+.cs-bg[data-silk=D] .cs-rings{display:none}
+.cs-bg[data-silk=D] .cs-stars{opacity:1;animation:csFall 13s ease-in-out infinite alternate}
+.cs-bg .cs-dust{position:absolute;inset:-10%;z-index:2;animation:csFall 16s ease-in-out infinite alternate}
+@keyframes csFall{from{transform:translate(-1.5%,5%);opacity:.68}to{transform:translate(3%,-6%);opacity:1}}
+
+/* E · Magnified folds sweep from the top edge across a 16:9 slide. */
+.cs-bg[data-silk=E] .cs-media{transform:rotate(-24deg) translate(-8%,-14%) scale(1.66)}
+.cs-bg[data-silk=E] .cs-media video{opacity:.9}
+.cs-bg[data-silk=E] .cs-media:after{background:linear-gradient(100deg,#090820ac 21%,#1e125b33 73%,#c172c764)}
+.cs-bg[data-silk=E]:before{background:linear-gradient(36deg,#0e0a25 5%,#110f3c85 38%,transparent 73%),radial-gradient(ellipse 85% 94% at 94% 4%,#f19ed769,transparent 65%),var(--cs-orbit) 20% 71%/165% auto no-repeat,linear-gradient(100deg,#4620b041,#4243ef57)}
+.cs-bg[data-silk=E]:after{height:18%}
+.cs-bg[data-silk=E] .cs-stars{opacity:.58}
+.cs-bg[data-silk=E] .cs-rings{translate:35% -18%}
+
+/* F · Keep the reading column quiet. Motion lives in the outer margin. */
+.cs-bg[data-silk=F] .cs-media{transform:translateX(24%);opacity:.8}
+.cs-bg[data-silk=F]:before{background:linear-gradient(90deg,#0e0c21 3%,#100e27fa 42%,#11122fc9 68%,#11122f09),radial-gradient(ellipse 38% 97% at 96% 16%,#746ded61,transparent),var(--cs-orbit) right -25cqw top 16%/86% auto no-repeat}
+.cs-bg[data-silk=F] .cs-rings,.cs-bg[data-silk=F] .cs-stars{mask-image:linear-gradient(90deg,transparent 66%,black 87%)}
+.cs-bg[data-silk=F]:after{height:32%}
+
+.cs-bg:not([data-state=playing]),.cs-bg:not([data-state=playing]) *,.cs-bg:not([data-state=playing])::after,.cs-bg:not([data-state=playing]) *::after{animation-play-state:paused!important;transition:none!important}
+.cs-bg:empty{background:var(--cs-still) center/cover no-repeat}
+.cs-bg:empty::before,.cs-bg:empty::after{display:none}
+@media print{.cs-bg{background:var(--cs-still) center/cover no-repeat!important;print-color-adjust:exact}.cs-bg>*,.cs-bg::before,.cs-bg::after{display:none!important}}
+.cs-bg[data-silk=A]{--cs-still:url(./A.jpg)}
+.cs-bg[data-silk=B]{--cs-still:url(./B.jpg)}
+.cs-bg[data-silk=C]{--cs-still:url(./C.jpg)}
+.cs-bg[data-silk=D]{--cs-still:url(./D.jpg)}
+.cs-bg[data-silk=E]{--cs-still:url(./E.jpg)}
+.cs-bg[data-silk=F]{--cs-still:url(./F.jpg)}
